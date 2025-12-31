@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💖 Happy New Year My Love 💖</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        padding: 20px;
+        background: #ff80ab; /* soft romantic pink */
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(14px);
+        border-radius: 26px;
+        padding: 32px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        animation: fadeUp 1.2s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      h1 {
+        font-size: 2.7em;
+        font-weight: 700;
+        color: #fff;
+        text-shadow: 0 0 10px #ff1744, 0 0 20px #ff80ab;
+        margin-bottom: 12px;
+      }
+
+      p {
+        font-size: 1.15em;
+        margin-bottom: 20px;
+      }
+
+      .photo {
+        width: 100%;
+        border-radius: 18px;
+        margin: 20px 0;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      }
+
+      .link-btn {
+        display: inline-block;
+        text-decoration: none;
+        color: #fff;
+        background: linear-gradient(135deg, #ff4081, #ff1744);
+        padding: 15px 46px;
+        border-radius: 50px;
+        font-size: 1.1em;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(255, 23, 68, 0.6);
+      }
+
+      .link-btn:hover {
+        transform: scale(1.08);
+        box-shadow: 0 12px 30px rgba(255, 23, 68, 0.8);
+      }
+
+      #wishes {
+        list-style: none;
+        margin-top: 22px;
+      }
+
+      .wish {
+        font-size: 1.05em;
+        margin: 10px 0;
+        opacity: 0;
+        transform: translateY(12px);
+        transition: 0.5s ease;
+        text-shadow: 0 0 8px rgba(255, 23, 68, 0.8);
+      }
+
+      .wish.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>💖 Happy New Year My Love 💖</h1>
+      <p>❤️ Happy New Year, my love! ❤️</p>
+
+      <img src="vita.jpg" alt="My Love" class="photo" />
+
+      <a href="#" class="link-btn" onclick="showWish(); return false;">
+        💝 Love Message
+      </a>
+
+      <ul id="wishes"></ul>
+    </div>
+
+    <script>
+      const wishes = [
+        "Happy New Year My Love ❤️",
+        "May our love grow even stronger 💕",
+        "Wishing you a year full of love and joy ✨",
+        "Thank you for being with me ❤️",
+        "I will love you forever 💖",
+      ];
+
+      function showWish() {
+        const ul = document.getElementById("wishes");
+        ul.innerHTML = "";
+
+        wishes.forEach((text, i) => {
+          const li = document.createElement("li");
+          li.className = "wish";
+          li.innerText = text;
+          ul.appendChild(li);
+          setTimeout(() => li.classList.add("show"), i * 350);
+        });
+      }
+    </script>
+  </body>
+</html>
